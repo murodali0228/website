@@ -1,22 +1,27 @@
 {% extends 'base.html' %}
+
 {% block title %}
     teacher
 {% endblock %}
 
 {% block content %}
+
 <h1>
-    Oqituvchilar ro`yxati royxati:
+    O'qituvchilar ro'yxati:
 </h1>
+
 <ol>
     {% for teacher in teachers %}
         <li>
             <a href="{% url 'detail_teacher' teacher.pk %}">
-            {{ teacher.first_name }}
+                {{ teacher.first_name }}
             </a>
-            {{ teacher.jins }}
             {{ teacher.last_name }}
-            {{ teacher.sertifikat}}
+            {{ teacher.jins }}
+            {{ teacher.sertifikat }}
         </li>
+    {% empty %}
+        <h4>O'qituvchilar topilmadi!</h4>
     {% endfor %}
 </ol>
 

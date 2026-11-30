@@ -27,13 +27,22 @@ class StudentView(View):
                 'search': search,
             }
         )
+class DetailStudentView(View):
+    def get(self, request, pk):
+        student = Student.objects.get(pk=pk)
+        return render(
+            request,
+            'student/detail_student.html',
+            {
+                'student': student,
+            }
+        )
 class SubjectView(View):
     def get(self, request):
         search = request.GET.get('search', '')
         if search:
             subjects = Subject.objects.filter(
-                Q(first_name__icontains=search) |
-                Q(last_name__icontains=search)
+                Q(subject__icontains=search)
             )
         else:
             subjects = Subject.objects.all()
@@ -57,12 +66,20 @@ class DetailSubjectView(View):
         )
 class TeacherView(View):
     def get(self, request):
-        teachers = Teacher.objects.all()
+        search = request.GET.get('search', '')
+        if search:
+            teachers = Teacher.objects.filter(
+                Q(first_name__icontains=search) |
+                Q(last_name__icontains=search)
+            )
+        else:
+            teachers = Teacher.objects.all()
         return render(
             request,
             'teacher/teacher.html',
             {
                 'teachers': teachers,
+                'search': search,
             }
         )
 class DetailTeacherView(View):

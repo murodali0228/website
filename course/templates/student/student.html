@@ -16,7 +16,9 @@
 <ol>
     {% for student in students %}
         <li>
-            {{ student.first_name }}
+            <a href="{% url 'detail_student' student.pk %}">
+                {{ student.first_name }}
+            </a>
             {{ student.last_name }}
             {{ student.age }}
         </li>
