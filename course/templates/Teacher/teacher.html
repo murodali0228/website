@@ -9,7 +9,12 @@
 <h1>
     O'qituvchilar ro'yxati:
 </h1>
-
+<form>
+    <input type="search" name="search" value="{{ search }}" >
+    <button>
+        search
+    </button>
+</form>
 <ol>
     {% for teacher in teachers %}
         <li>
