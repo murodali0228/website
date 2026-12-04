@@ -1,8 +1,8 @@
 from django.db.models import Q
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django.views import View
 from .models import Student, Subject, Teacher
-
+from .forms import TeacherForm, SubjectForm, StudentForm
 
 class HomeView(View):
     def get(self, request):
@@ -26,6 +26,27 @@ class StudentView(View):
                 'students': students,
                 'search': search,
             }
+        )
+class CreateStudentView(View):
+    def get(self, request):
+        form = StudentForm()
+        return render(
+            request,
+            'student/create_student.html',
+            {'form': form}
+        )
+
+    def post(self, request):
+        form = StudentForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('students')
+
+        return render(
+            request,
+            'student/create_student.html',
+            {'form': form}
         )
 class DetailStudentView(View):
     def get(self, request, pk):
@@ -64,6 +85,27 @@ class DetailSubjectView(View):
                 'subject': subject,
             }
         )
+class CreateSubjectView(View):
+    def get(self, request):
+        form = SubjectForm()
+        return render(
+            request,
+            'subject/create_subject.html',
+            {'form': form}
+        )
+
+    def post(self, request):
+        form = SubjectForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('subjects')
+
+        return render(
+            request,
+            'subject/create_subject.html',
+            {'form': form}
+        )
 class TeacherView(View):
     def get(self, request):
         search = request.GET.get('search', '')
@@ -91,4 +133,25 @@ class DetailTeacherView(View):
             {
                 'teacher': teacher,
             }
+        )
+class CreateTeacherView(View):
+    def get(self, request):
+        form = TeacherForm()
+        return render(
+            request,
+            'teacher/create_teacher.html',
+            {'form': form}
+        )
+
+    def post(self, request):
+        form = TeacherForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('teachers')
+
+        return render(
+            request,
+            'teacher/create_teacher.html',
+            {'form': form}
         )

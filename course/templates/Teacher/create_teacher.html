@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}
+    Create Teacher
+{% endblock %}
+
+{% block content %}
+<h1>
+    yangi teacher yaratish
+</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>
+        create teacher
+    </button>
+</form>
+<form action="{% url 'teachers' %}">
+    <button>
+        orqaga
+    </button>
+</form>
+{% endblock %}

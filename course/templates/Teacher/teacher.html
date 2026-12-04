@@ -1,16 +1,17 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
-    teacher
+    Teacher
 {% endblock %}
 
 {% block content %}
-
 <h1>
-    O'qituvchilar ro'yxati:
+    Barcha o'qituvchilar royxati:
 </h1>
+
 <form>
-    <input type="search" name="search" value="{{ search }}" >
+    <input type="search" name="search" value="{{ request.GET.search }}">
     <button>
         search
     </button>
@@ -23,11 +24,14 @@
             </a>
             {{ teacher.last_name }}
             {{ teacher.jins }}
-            {{ teacher.sertifikat }}
         </li>
     {% empty %}
-        <h4>O'qituvchilar topilmadi!</h4>
+        <h4>malumot topilmadi</h4>
     {% endfor %}
 </ol>
-
+<form action="{% url 'create_teacher' %}">
+    <button>
+        Create Teacher
+    </button>
+</form>
 {% endblock %}
