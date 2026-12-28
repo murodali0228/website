@@ -20,5 +20,10 @@ yosh:  {{ student.age }}
         orqaga
     </button>
 </form>
+    <a href="{% url 'delete_student' student.pk %}" >
+        <button>
+            delete
+        </button>
 
+    </a>
 {% endblock %}

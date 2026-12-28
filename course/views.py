@@ -1,5 +1,5 @@
 from django.db.models import Q
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
 from .models import Student, Subject, Teacher
 from .forms import TeacherForm, SubjectForm, StudentForm
@@ -21,7 +21,7 @@ class StudentView(View):
             students = Student.objects.all()
         return render(
             request,
-'student/student.html',
+            'student/student.html',
             {
                 'students': students,
                 'search': search,
@@ -58,6 +58,20 @@ class DetailStudentView(View):
                 'student': student,
             }
         )
+class DeleteStudentView(View):
+    def get(self, request, pk):
+        student = get_object_or_404(Student, pk=pk)
+        return render(
+            request,
+            'student/delete_student.html',
+            {'student': student}
+        )
+
+    def post(self, request, pk):
+        student = get_object_or_404(Student, pk=pk)
+        student.delete()
+        return redirect('students')
+
 class SubjectView(View):
     def get(self, request):
         search = request.GET.get('search', '')
@@ -106,6 +120,20 @@ class CreateSubjectView(View):
             'subject/create_subject.html',
             {'form': form}
         )
+class DeleteSubjectView(View):
+    def get(self, request, pk):
+        subject = get_object_or_404(Subject, pk=pk)
+        return render(
+            request,
+            'subject/delete_teacher.html',
+            {'subject': subject}
+        )
+
+    def post(self, request, pk):
+        subject = get_object_or_404(Subject, pk=pk)
+        subject.delete()
+        return redirect('subjects')
+
 class TeacherView(View):
     def get(self, request):
         search = request.GET.get('search', '')
@@ -155,3 +183,16 @@ class CreateTeacherView(View):
             'teacher/create_teacher.html',
             {'form': form}
         )
+class DeleteTeacherView(View):
+    def get(self, request, pk):
+        teacher = get_object_or_404(Teacher, pk=pk)
+        return render(
+            request,
+            'teacher/delete_teacher.html',
+            {'teacher': teacher}
+        )
+
+    def post(self, request, pk):
+        teacher = get_object_or_404(Teacher, pk=pk)
+        teacher.delete()
+        return redirect('teachers')
